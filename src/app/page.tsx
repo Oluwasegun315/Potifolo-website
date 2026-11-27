@@ -7,7 +7,8 @@ import { WhyHireSection } from "@/components/home/why-hire-section";
 import { WorkProcess } from "@/components/home/work-process";
 import { IntroSection } from "@/components/home/intro-section";
 import { ProofStrip } from "@/components/home/proof-strip";
-import { FeaturedProjects } from "@/components/home/featured-projects";
+import { SelectedWork } from "@/components/home/selected-work";
+import { NigeriaDeveloper } from "@/components/home/nigeria-developer";
 import { ClientPromise } from "@/components/home/client-promise";
 import { HomeTestimonials } from "@/components/home/home-testimonials";
 import { GlobalReach } from "@/components/home/global-reach";
@@ -17,14 +18,28 @@ import { ContactStrip } from "@/components/home/contact-strip";
 import { FaqSection } from "@/components/home/faq-section";
 import { CtaSection } from "@/components/home/cta-section";
 import { PageTransition } from "@/components/layout/page-transition";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqs } from "@/data/faq";
+import { siteConfig } from "@/data/site";
+import { buildMetadata, faqJsonLd } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+  keywords: siteConfig.keywords,
+});
 
 export default function HomePage() {
   return (
     <PageTransition>
+      <JsonLd data={faqJsonLd(faqs)} />
       <Hero />
       <TrustBar />
       <TrustSignals />
       <HomeAbout />
+      <NigeriaDeveloper />
+      <SelectedWork />
       <FullStackSection />
       <GlobalReach />
       <WhyHireSection />
@@ -33,7 +48,6 @@ export default function HomePage() {
       <IntroSection />
       <PricingPreview />
       <ProofStrip />
-      <FeaturedProjects />
       <ClientPromise />
       <HomeTestimonials />
       <ContactStrip />

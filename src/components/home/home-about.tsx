@@ -19,8 +19,8 @@ export function HomeAbout() {
             <span className="accent-gradient-text">Me</span>
           </h2>
           <p className="text-lg leading-relaxed text-white/60">
-            I&apos;m <span className="font-semibold text-violet-300">Idowu Elijah</span> — a
-            full-stack developer who builds premium websites, stores, and growth systems that
+            I&apos;m <span className="font-semibold text-violet-300">Idowu Elijah Oluwasegun</span> — a
+            full-stack developer based in Lagos, Nigeria, who builds premium websites, stores, and growth systems that
             create real business impact.
           </p>
           <p className="leading-relaxed text-white/50">

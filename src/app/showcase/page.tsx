@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PageTransition } from "@/components/layout/page-transition";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -14,7 +14,7 @@ export default function ShowcasePage() {
             description="Focused on fast, clear experiences for clients. Explore live projects and case studies."
           />
           <div className="flex flex-wrap justify-center gap-4">
-            <MagneticButton href="/projects/oluwasegun-clothing-hub">
+            <MagneticButton href="/workspace/oluwasegun-clothing-hub">
               Oluwasegun Clothing Hub
             </MagneticButton>
             <MagneticButton href="/projects" variant="outline">
@@ -32,3 +32,4 @@ export default function ShowcasePage() {
     </PageTransition>
   );
 }
+

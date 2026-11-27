@@ -8,6 +8,7 @@ import {
   FiLinkedin,
   FiGithub,
   FiTwitter,
+  FiInstagram,
 } from "react-icons/fi";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Input } from "@/components/ui/input";
@@ -160,15 +161,17 @@ export default function ContactPage() {
 
               <div className="flex gap-3 pt-4">
                 {[
-                  { icon: FiLinkedin, href: siteConfig.social.linkedin },
-                  { icon: FiGithub, href: siteConfig.social.github },
-                  { icon: FiTwitter, href: siteConfig.social.twitter },
-                ].map(({ icon: Icon, href }) => (
+                  { icon: FiLinkedin, href: siteConfig.social.linkedin, label: "LinkedIn" },
+                  { icon: FiGithub, href: siteConfig.social.github, label: "GitHub" },
+                  { icon: FiTwitter, href: siteConfig.social.twitter, label: "X (Twitter)" },
+                  { icon: FiInstagram, href: siteConfig.social.instagram, label: "Instagram" },
+                ].map(({ icon: Icon, href, label }) => (
                   <a
                     key={href}
                     href={href}
+                    aria-label={label}
+                    rel="me noopener noreferrer"
                     target="_blank"
-                    rel="noopener noreferrer"
                     className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white/50 hover:border-accent hover:text-accent"
                   >
                     <Icon size={18} />

@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Syne } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers/app-providers";
 import { ThemeScript } from "@/components/theme/theme-script";
+import { JsonLd } from "@/components/seo/json-ld";
+import { projectUrls } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { getSiteUrl, siteGraph } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,42 +26,56 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "Idowu Elijah",
-    "Full Stack Developer",
-    "Next.js Developer",
-    "Web Developer Nigeria",
-    "Portfolio",
-    "E-commerce Developer",
-    "API Developer",
-    "Supabase",
-    "Automation Expert",
-    "Brand Growth",
-  ],
-  authors: [{ name: siteConfig.name, url: siteConfig.siteUrl }],
+  keywords: siteConfig.keywords,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: getSiteUrl() }],
   creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: { canonical: "/" },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.shortDescription,
     type: "website",
     siteName: siteConfig.name,
-    locale: "en_US",
+    locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.shortDescription,
-    creator: "@idowuelijah",
+    site: siteConfig.handles.twitter,
+    creator: siteConfig.handles.twitter,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
+  other: {
+    "geo.region": "NG-LA",
+    "geo.placename": "Lagos, Nigeria",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0812",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -68,11 +85,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-NG"
       className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased">
+        <JsonLd data={siteGraph(projectUrls())} />
         <ThemeScript />
         <AppProviders>{children}</AppProviders>
       </body>

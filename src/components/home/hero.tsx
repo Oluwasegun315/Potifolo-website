@@ -27,11 +27,11 @@ export function Hero() {
 
           <h1 className="hero-title font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             {siteConfig.name}
+            <span className="sr-only"> — </span>
+            <span className="mt-2 block text-3xl normal-case sm:text-4xl md:text-5xl lg:text-6xl">
+              <span className="accent-gradient-text">Full Stack Developer</span>
+            </span>
           </h1>
-
-          <p className="mt-2 font-display text-3xl font-bold sm:text-4xl md:text-5xl lg:text-6xl">
-            <span className="accent-gradient-text">Full Stack Developer</span>
-          </p>
 
           <p className="hero-tagline mt-5 text-base font-semibold sm:text-lg md:text-xl">
             {siteConfig.tagline}

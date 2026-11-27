@@ -16,7 +16,7 @@ export default function AboutPage() {
           <SectionHeading
             label="About Me"
             title="Full Stack Builder. Growth Mindset."
-            description="I'm Idowu Elijah — a full stack developer who ships complete products: premium UI, APIs, databases, and launch-ready hosting."
+            description="I'm Idowu Elijah Oluwasegun — a full stack developer in Lagos, Nigeria who ships complete products: premium UI, APIs, databases, and launch-ready hosting."
             align="left"
           />
 

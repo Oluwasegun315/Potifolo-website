@@ -7,7 +7,7 @@ import { navLinks, siteConfig } from "@/data/site";
 const socialIcons = [
   { href: siteConfig.social.github, icon: FiGithub, label: "GitHub" },
   { href: siteConfig.social.linkedin, icon: FiLinkedin, label: "LinkedIn" },
-  { href: siteConfig.social.twitter, icon: FiTwitter, label: "Twitter" },
+  { href: siteConfig.social.twitter, icon: FiTwitter, label: "X (Twitter)" },
   { href: siteConfig.social.instagram, icon: FiInstagram, label: "Instagram" },
 ];
 
@@ -21,7 +21,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Link href="/" className="font-display text-2xl font-bold text-white">
-              {siteConfig.name.split(" ")[0]}
+              {siteConfig.shortName}
               <span className="text-accent">.</span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/50">
@@ -33,7 +33,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label={label}
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white/60 transition-all hover:border-accent hover:text-accent"
                 >
