@@ -7,6 +7,16 @@ const FloatingDock = dynamic(
   { ssr: false, loading: () => null }
 );
 
+const CommandPalette = dynamic(
+  () => import("@/components/layout/command-palette").then((m) => m.CommandPalette),
+  { ssr: false, loading: () => null }
+);
+
 export function ClientWidgets() {
-  return <FloatingDock />;
+  return (
+    <>
+      <FloatingDock />
+      <CommandPalette />
+    </>
+  );
 }

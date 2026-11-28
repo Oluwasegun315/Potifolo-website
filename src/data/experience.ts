@@ -61,8 +61,8 @@ export const platforms = [
 ];
 
 export const achievements = [
-  "Premium sites, stores & funnels launched on predictable timelines",
-  "$2M+ combined client revenue impact",
-  "Featured in design & dev communities",
-  "4.9/5 average client satisfaction",
+  "7 live products shipped across fitness, e-commerce, streaming, games and AI tools",
+  "A free fitness app for Nigeria that already appears on Google",
+  "Every project deployed on Vercel and open for anyone to try",
+  "Built end to end: design, front end, back end and launch",
 ];

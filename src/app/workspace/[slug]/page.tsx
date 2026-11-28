@@ -38,6 +38,9 @@ export default async function WorkspaceProjectPage({ params }: PageProps) {
   if (!project) notFound();
 
   const related = getRelatedProjects(project.slug, 3);
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
   const patterns = uxPatterns.filter((p) => p.projects.includes(project.slug));
 
   return (
@@ -272,6 +275,34 @@ export default async function WorkspaceProjectPage({ params }: PageProps) {
             </dl>
           </div>
         </section>
+
+        {/* Previous / next */}
+        <nav aria-label="Project navigation" className="pb-16">
+          <div className="mx-auto grid max-w-5xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
+            <Link
+              href={`/workspace/${prev.slug}`}
+              className="group rounded-2xl border border-violet-500/15 bg-white/70 p-5 transition-colors hover:border-violet-500/40 dark:border-white/10 dark:bg-white/[0.04]"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-white/45">
+                ← Previous
+              </span>
+              <span className="mt-1 block font-display text-lg font-bold text-zinc-900 dark:text-white">
+                {prev.title}
+              </span>
+            </Link>
+            <Link
+              href={`/workspace/${next.slug}`}
+              className="group rounded-2xl border border-violet-500/15 bg-white/70 p-5 text-right transition-colors hover:border-violet-500/40 dark:border-white/10 dark:bg-white/[0.04]"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-white/45">
+                Next →
+              </span>
+              <span className="mt-1 block font-display text-lg font-bold text-zinc-900 dark:text-white">
+                {next.title}
+              </span>
+            </Link>
+          </div>
+        </nav>
 
         {/* Related */}
         <section className="pb-28">

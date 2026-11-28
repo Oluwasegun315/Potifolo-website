@@ -10,7 +10,7 @@ import { ProofStrip } from "@/components/home/proof-strip";
 import { SelectedWork } from "@/components/home/selected-work";
 import { NigeriaDeveloper } from "@/components/home/nigeria-developer";
 import { ClientPromise } from "@/components/home/client-promise";
-import { HomeTestimonials } from "@/components/home/home-testimonials";
+import { ProofSection } from "@/components/home/proof-section";
 import { GlobalReach } from "@/components/home/global-reach";
 import { PricingPreview } from "@/components/home/pricing-preview";
 import { DeliverablesSection } from "@/components/home/deliverables-section";
@@ -49,7 +49,7 @@ export default function HomePage() {
       <PricingPreview />
       <ProofStrip />
       <ClientPromise />
-      <HomeTestimonials />
+      <ProofSection />
       <ContactStrip />
       <FaqSection />
       <CtaSection />

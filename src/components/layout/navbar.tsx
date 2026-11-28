@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiSearch, FiX } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -76,6 +76,16 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+              aria-label="Open quick search"
+              className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/60 transition-colors hover:text-white xl:inline-flex"
+            >
+              <FiSearch size={14} aria-hidden />
+              Search
+              <kbd className="rounded border border-white/20 px-1 font-mono text-[10px]">Ctrl K</kbd>
+            </button>
             <Tooltip>
               <TooltipTrigger className="inline-flex">
                 <ThemeToggle />

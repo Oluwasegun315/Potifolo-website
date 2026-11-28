@@ -54,7 +54,7 @@ const replies: Record<string, string> = {
 
   skills: `Core stack: ${siteConfig.role.split("|").slice(0, 3).join(", ")}. See the **Skills** page for full-stack, frontend, backend, e-commerce, and automation details. Everything is built to be fast, secure, and maintainable.`,
 
-  trust: `Clients work with me for clear communication, premium finish, and production-ready code. Rated **${stats.find((s) => s.label === "Client Rating")?.value}${stats.find((s) => s.label === "Client Rating")?.suffix ?? ""}**, **${stats.find((s) => s.label === "Happy Clients")?.value}${stats.find((s) => s.label === "Happy Clients")?.suffix ?? ""}** happy clients, and live projects you can verify before hiring.`,
+  trust: `Clients work with me for clear communication, premium finish, and production-ready code. You can verify the work yourself: every project in the Workspace is live, so open any of them and try it before hiring.`,
 };
 
 export function getChatReply(userMessage: string): string {

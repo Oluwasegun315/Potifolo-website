@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 export function ProofStrip() {
   return (
@@ -19,10 +19,6 @@ export function ProofStrip() {
           </p>
         </div>
         <div className="flex flex-col items-center gap-3 sm:items-end">
-          <div className="flex items-center gap-1 text-sm text-white/60">
-            <Star className="h-4 w-4 fill-violet-400 text-violet-400" />
-            <span>4.9/5 client satisfaction focus</span>
-          </div>
           <Link
             href="https://oluwasegun-clothing-hub-h1n7.vercel.app/"
             target="_blank"

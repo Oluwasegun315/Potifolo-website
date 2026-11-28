@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
@@ -23,18 +22,7 @@ export function NigeriaDeveloper() {
             e-commerce stores and AI-assisted tools with Next.js, React, TypeScript and Supabase for clients in
             Lagos, Abuja, Port Harcourt, Ibadan and across Nigeria, and remotely worldwide.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-zinc-700 dark:text-white/70">
-            His live work includes RepForge Nigeria (a free fitness app), an e-commerce clothing store, the
-            CineVerse streaming platform and the Shadow Heist stealth game. See every project explained in the{" "}
-            <Link href="/workspace" className="font-semibold text-violet-700 underline underline-offset-4 dark:text-violet-300">
-              workspace
-            </Link>{" "}
-            or{" "}
-            <Link href="/hire-me" className="font-semibold text-violet-700 underline underline-offset-4 dark:text-violet-300">
-              hire him for your project
-            </Link>
-            .
-          </p>
+
         </div>
       </div>
     </section>
