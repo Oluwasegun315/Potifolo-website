@@ -87,7 +87,7 @@ export function Navbar() {
               <kbd className="rounded border border-white/20 px-1 font-mono text-[10px]">Ctrl K</kbd>
             </button>
             <Tooltip>
-              <TooltipTrigger className="inline-flex">
+              <TooltipTrigger render={<span className="inline-flex" />}>
                 <ThemeToggle />
               </TooltipTrigger>
               <TooltipContent>Switch light / dark mode</TooltipContent>
