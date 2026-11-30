@@ -25,6 +25,8 @@ export const ChatPanel = memo(function ChatPanel({ onClose }: ChatPanelProps) {
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(1);
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -34,33 +36,49 @@ export const ChatPanel = memo(function ChatPanel({ onClose }: ChatPanelProps) {
     });
   }, [messages.length, loading]);
 
-  const sendMessage = useCallback((text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || loading) return;
+  const sendMessage = useCallback(
+    async (text: string) => {
+      const trimmed = text.trim();
+      if (!trimmed || loading) return;
 
-    const userId = idRef.current++;
-    const userMsg: MessageItem = { id: userId, role: "user", content: trimmed };
+      const userId = idRef.current++;
+      const userMsg: MessageItem = { id: userId, role: "user", content: trimmed };
+      const history: ChatMessage[] = [
+        ...messagesRef.current.map(({ role, content }) => ({ role, content })),
+        { role: "user", content: trimmed },
+      ];
 
-    setMessages((prev) => [...prev, userMsg]);
-    setLoading(true);
+      setMessages((prev) => [...prev, userMsg]);
+      setLoading(true);
 
-    // Client-side reply — no fetch, no main-thread block from network
-    queueMicrotask(() => {
-      const reply = getChatReply(trimmed);
+      let reply: string;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+        });
+        const data = (await res.json()) as { reply?: string };
+        reply = data.reply?.trim() || getChatReply(trimmed, history.slice(0, -1));
+      } catch {
+        reply = getChatReply(trimmed, history.slice(0, -1));
+      }
+
       const assistantId = idRef.current++;
       setMessages((prev) => [
         ...prev,
         { id: assistantId, role: "assistant", content: reply },
       ]);
       setLoading(false);
-    });
-  }, [loading]);
+    },
+    [loading]
+  );
 
   const showQuickActions = messages.length <= 2;
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 flex h-[min(520px,85vh)] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-violet-500/25 bg-white shadow-[0_20px_60px_rgba(139,92,246,0.18)] dark:border-violet-500/25 dark:bg-[#12101c] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+      className="fixed bottom-6 right-6 z-50 flex h-[min(540px,85vh)] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-violet-500/25 bg-white shadow-[0_20px_60px_rgba(139,92,246,0.18)] dark:border-violet-500/25 dark:bg-[#12101c] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
       role="dialog"
       aria-label="Portfolio assistant chat"
     >
@@ -70,8 +88,12 @@ export const ChatPanel = memo(function ChatPanel({ onClose }: ChatPanelProps) {
             <Sparkles className="h-4 w-4 text-violet-600 dark:text-cyan-300" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-zinc-900 dark:text-white">Project Assistant</p>
-            <p className="text-[10px] text-zinc-600 dark:text-white/60">Instant answers</p>
+            <p className="text-sm font-semibold text-zinc-900 dark:text-white">
+              Project Assistant
+            </p>
+            <p className="text-[10px] text-zinc-600 dark:text-white/60">
+              Ask about projects, skills or hiring
+            </p>
           </div>
         </div>
         <button
@@ -87,11 +109,16 @@ export const ChatPanel = memo(function ChatPanel({ onClose }: ChatPanelProps) {
       <ScrollArea className="flex-1 bg-zinc-50/50 dark:bg-transparent">
         <div ref={scrollRef} className="space-y-3 p-4">
           {messages.map((msg) => (
-            <ChatMessageBubble key={msg.id} role={msg.role} content={msg.content} />
+            <ChatMessageBubble
+              key={msg.id}
+              role={msg.role}
+              content={msg.content}
+              onNavigate={onClose}
+            />
           ))}
           {loading && (
             <div className="mr-auto rounded-2xl border border-violet-500/15 bg-violet-50 px-4 py-3 text-xs text-zinc-500 dark:border-white/10 dark:bg-white/5 dark:text-white/50">
-              Typing…
+              Thinking…
             </div>
           )}
         </div>

@@ -8,6 +8,7 @@ import { WorkProcess } from "@/components/home/work-process";
 import { IntroSection } from "@/components/home/intro-section";
 import { ProofStrip } from "@/components/home/proof-strip";
 import { SelectedWork } from "@/components/home/selected-work";
+import { CapabilitiesSkills } from "@/components/home/capabilities-skills";
 import { NigeriaDeveloper } from "@/components/home/nigeria-developer";
 import { ClientPromise } from "@/components/home/client-promise";
 import { ProofSection } from "@/components/home/proof-section";
@@ -40,6 +41,7 @@ export default function HomePage() {
       <HomeAbout />
       <NigeriaDeveloper />
       <SelectedWork />
+      <CapabilitiesSkills />
       <FullStackSection />
       <GlobalReach />
       <WhyHireSection />

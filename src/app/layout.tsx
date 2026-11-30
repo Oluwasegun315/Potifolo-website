@@ -64,7 +64,9 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+      "MI4YxONkST8viAAkc6qWC80Toy3GRLH9rLZAoBo0pFI",
   },
   other: {
     "geo.region": "NG-LA",
