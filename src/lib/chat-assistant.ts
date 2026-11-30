@@ -134,11 +134,22 @@ export function getChatReply(userMessage: string, history: ChatMessage[] = []): 
   }
 
   // Greetings & small talk
-  if (
-    /^(hi|hello|hey|yo|sup|good morning|good afternoon|good evening|howdy)(\b|$)/.test(lower) ||
-    lower.includes("how are you")
-  ) {
-    return `Hey! I'm doing great — I'm **${siteConfig.name}**'s assistant. You can ask me about his 7 live projects, tech stack, pricing, timelines, or how to hire him. What are you looking to explore?`;
+  const greetingRe = /^(hi|hello|hey|yo|sup|good morning|good afternoon|good evening|howdy)\b[\s,!.]*/;
+  const afterGreeting = lower.replace(greetingRe, "").trim();
+  const startsWithGreeting = greetingRe.test(lower);
+  const asksHowAreYou = /how are you|how('| a)?re you doing|how you dey|how far/.test(lower);
+
+  if (asksHowAreYou && lower.split(/\s+/).length <= 6) {
+    const alreadyGreeted = history.some(
+      (m) => m.role === "assistant" && m.content.includes("doing great")
+    );
+    return alreadyGreeted
+      ? `All good, thanks for asking! What would you like to know — his [live projects](/workspace), [services](/services), or how to [start a project](/hire-me)?`
+      : `Doing great, thanks for asking! I'm **${siteConfig.name}**'s assistant. Ask me about his ${projects.length} live projects, tech stack, pricing or how to hire him — what are you looking to explore?`;
+  }
+
+  if (startsWithGreeting && afterGreeting.length === 0) {
+    return `Hey! I'm **${siteConfig.name}**'s assistant. You can ask me about his ${projects.length} live projects, tech stack, pricing, timelines, or how to hire him. What are you looking to explore?`;
   }
 
   // Specific project inquiry

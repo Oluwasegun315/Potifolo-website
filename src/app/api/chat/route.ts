@@ -5,37 +5,47 @@ import {
   type ChatMessage,
 } from "@/lib/chat-assistant";
 
+export const maxDuration = 30;
+
+type AiResult = { text: string | null; error?: string };
+
 async function callOpenAiCompatible(
   url: string,
   apiKey: string,
   model: string,
   messages: ChatMessage[],
   extraBody?: Record<string, unknown>
-): Promise<string | null> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.4,
-      max_tokens: 500,
-      ...extraBody,
-      messages: [
-        { role: "system", content: buildAssistantSystemPrompt() },
-        ...messages.slice(-10),
-      ],
-    }),
-    signal: AbortSignal.timeout(12000),
-  });
+): Promise<AiResult> {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: 700,
+        ...extraBody,
+        messages: [
+          { role: "system", content: buildAssistantSystemPrompt() },
+          ...messages.slice(-10).map(({ role, content }) => ({ role, content })),
+        ],
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
 
-  if (!res.ok) return null;
-  const data = (await res.json()) as {
-    choices?: { message?: { content?: string } }[];
-  };
-  return data.choices?.[0]?.message?.content?.trim() || null;
+    if (!res.ok) return { text: null, error: `${model}: HTTP ${res.status}` };
+
+    const data = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    const text = data.choices?.[0]?.message?.content?.trim();
+    return text ? { text } : { text: null, error: `${model}: empty reply` };
+  } catch (err) {
+    return { text: null, error: `${model}: ${err instanceof Error ? err.name : "failed"}` };
+  }
 }
 
 export async function POST(request: Request) {
@@ -54,27 +64,37 @@ export async function POST(request: Request) {
     const groqKey = (process.env.GROQ_API_KEY || process.env.apiKey)?.trim();
     const openaiKey = process.env.OPENAI_API_KEY?.trim();
 
-    let aiReply: string | null = null;
+    let ai: AiResult = { text: null, error: "no-api-key-configured" };
+
     if (groqKey) {
       const groqUrl = "https://api.groq.com/openai/v1/chat/completions";
-      aiReply =
-        (await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-20b", messages, {
+      ai = await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-20b", messages, {
+        reasoning_effort: "low",
+      });
+      if (!ai.text) {
+        const backup = await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-120b", messages, {
           reasoning_effort: "low",
-        }).catch(() => null)) ??
-        (await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-120b", messages, {
-          reasoning_effort: "low",
-        }).catch(() => null));
+        });
+        ai = backup.text ? backup : { text: null, error: `${ai.error} | ${backup.error}` };
+      }
     } else if (openaiKey) {
-      aiReply = await callOpenAiCompatible(
-        "https://api.openai.com/openai/v1/chat/completions",
+      ai = await callOpenAiCompatible(
+        "https://api.openai.com/v1/chat/completions",
         openaiKey,
         "gpt-4o-mini",
         messages
-      ).catch(() => null);
+      );
     }
 
-    const reply = aiReply ?? getChatReply(lastUser.content, messages.slice(0, -1));
-    return NextResponse.json({ reply, mode: aiReply ? "ai" : "smart" });
+    if (ai.text) {
+      return NextResponse.json({ reply: ai.text, mode: "ai" });
+    }
+
+    return NextResponse.json({
+      reply: getChatReply(lastUser.content, messages.slice(0, -1)),
+      mode: "smart",
+      reason: ai.error,
+    });
   } catch {
     return NextResponse.json(
       {
