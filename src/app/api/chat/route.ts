@@ -9,7 +9,8 @@ async function callOpenAiCompatible(
   url: string,
   apiKey: string,
   model: string,
-  messages: ChatMessage[]
+  messages: ChatMessage[],
+  extraBody?: Record<string, unknown>
 ): Promise<string | null> {
   const res = await fetch(url, {
     method: "POST",
@@ -19,8 +20,9 @@ async function callOpenAiCompatible(
     },
     body: JSON.stringify({
       model,
-      temperature: 0.5,
-      max_tokens: 320,
+      temperature: 0.4,
+      max_tokens: 500,
+      ...extraBody,
       messages: [
         { role: "system", content: buildAssistantSystemPrompt() },
         ...messages.slice(-10),
@@ -49,21 +51,22 @@ export async function POST(request: Request) {
       );
     }
 
-    // Use live AI automatically if GROQ_API_KEY (free tier) or OPENAI_API_KEY is set in Vercel.
-    const groqKey = process.env.GROQ_API_KEY?.trim();
+    const groqKey = (process.env.GROQ_API_KEY || process.env.apiKey)?.trim();
     const openaiKey = process.env.OPENAI_API_KEY?.trim();
 
     let aiReply: string | null = null;
     if (groqKey) {
-      aiReply = await callOpenAiCompatible(
-        "https://api.groq.com/openai/v1/chat/completions",
-        groqKey,
-        "llama-3.3-70b-versatile",
-        messages
-      ).catch(() => null);
+      const groqUrl = "https://api.groq.com/openai/v1/chat/completions";
+      aiReply =
+        (await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-20b", messages, {
+          reasoning_effort: "low",
+        }).catch(() => null)) ??
+        (await callOpenAiCompatible(groqUrl, groqKey, "openai/gpt-oss-120b", messages, {
+          reasoning_effort: "low",
+        }).catch(() => null));
     } else if (openaiKey) {
       aiReply = await callOpenAiCompatible(
-        "https://api.openai.com/v1/chat/completions",
+        "https://api.openai.com/openai/v1/chat/completions",
         openaiKey,
         "gpt-4o-mini",
         messages

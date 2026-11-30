@@ -14,7 +14,7 @@ export function getSiteUrl(): string {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
 
-  return "http://localhost:3000";
+  return "https://potifolo-website.vercel.app";
 }
 
 export function absoluteUrl(path = "/"): string {

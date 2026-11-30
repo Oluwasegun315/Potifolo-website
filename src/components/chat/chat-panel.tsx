@@ -89,10 +89,11 @@ export const ChatPanel = memo(function ChatPanel({ onClose }: ChatPanelProps) {
           </div>
           <div>
             <p className="text-sm font-semibold text-zinc-900 dark:text-white">
-              Project Assistant
+              Idowu&apos;s AI Assistant
             </p>
-            <p className="text-[10px] text-zinc-600 dark:text-white/60">
-              Ask about projects, skills or hiring
+            <p className="flex items-center gap-1.5 text-[10px] text-zinc-600 dark:text-white/60">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Online · Projects, skills &amp; hiring
             </p>
           </div>
         </div>

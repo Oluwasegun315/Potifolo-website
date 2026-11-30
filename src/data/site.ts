@@ -64,7 +64,7 @@ export const siteConfig = {
   whatsapp: "https://wa.me/2348000000000",
   calendly: "https://calendly.com/idowuelijah",
   /** Fallback only — real canonical URL comes from getSiteUrl() in src/lib/seo.ts */
-  siteUrl: "https://github.com/Oluwasegun315/Potifolo-website",
+  siteUrl: "https://potifolo-website.vercel.app",
   social: {
     github: "https://github.com/Oluwasegun315",
     linkedin: "https://www.linkedin.com/in/idowu-elijah-oluwasegun",
