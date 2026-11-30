@@ -94,6 +94,7 @@ export async function POST(request: Request) {
       reply: getChatReply(lastUser.content, messages.slice(0, -1)),
       mode: "smart",
       reason: ai.error,
+      envNamesSeen: Object.keys(process.env).filter((k) => /groq|openai|api_?key|site_url/i.test(k)),
     });
   } catch {
     return NextResponse.json(
